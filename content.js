@@ -23,8 +23,8 @@ window.CONTENT = {
 
   nav: {
     links: [
-      { label: "Publications", href: "#publications" },
       { label: "Experience", href: "#experience" },
+      { label: "Publications", href: "#publications" },
       { label: "Projects", href: "#projects" },
       { label: "Skills", href: "#skills" },
       { label: "Contact", href: "#contact" }
@@ -38,9 +38,9 @@ window.CONTENT = {
   zones: [
     { id: "top", label: "Surface", depth: 0 },
     { id: "about", label: "About", depth: 20 },
-    { id: "publications", label: "Publications", depth: 70 },
-    { id: "experience", label: "Experience", depth: 140 },
-    { id: "education", label: "Education", depth: 220 },
+    { id: "experience", label: "Experience", depth: 70 },
+    { id: "education", label: "Education", depth: 140 },
+    { id: "publications", label: "Publications", depth: 220 },
     { id: "projects", label: "Projects", depth: 350 },
     { id: "skills", label: "Inventory", depth: 550 },
     { id: "awards", label: "Awards", depth: 800 },
@@ -492,7 +492,7 @@ window.CONTENT = {
     ]
   },
 
-  // Publications, between About and Experience.
+  // Publications, between Education and Projects.
   // authors: every author in the paper's order; the one matching `me` is shown in bold.
   publications: {
     title: "Publications",

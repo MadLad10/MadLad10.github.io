@@ -675,11 +675,11 @@ a { color: inherit; }
     conic-gradient(var(--zone-prev) 0 25%, transparent 0 50%, var(--zone-prev) 0 75%, transparent 0) 0 var(--cell) / var(--cell) var(--cell) repeat-x,
     conic-gradient(var(--zone-prev) 0 25%, transparent 0) 0 calc(var(--cell) * 2) / var(--cell) var(--cell) repeat-x;
 }
-/* page order: about, publications, experience, education, projects, skills, awards */
+/* page order: about, experience, education, publications, projects, skills, awards */
 .zone--about    { --zone-bg: var(--water-7); --zone-prev: var(--water-6); }
-.zone--pubs     { --zone-bg: color-mix(in srgb, var(--water-7), var(--water-8)); --zone-prev: var(--water-7); }
-.zone--log      { --zone-bg: var(--water-8); --zone-prev: color-mix(in srgb, var(--water-7), var(--water-8)); }
-.zone--edu      { --zone-bg: var(--water-9); --zone-prev: var(--water-8); }
+.zone--log      { --zone-bg: color-mix(in srgb, var(--water-7), var(--water-8)); --zone-prev: var(--water-7); }
+.zone--edu      { --zone-bg: var(--water-8); --zone-prev: color-mix(in srgb, var(--water-7), var(--water-8)); }
+.zone--pubs     { --zone-bg: var(--water-9); --zone-prev: var(--water-8); }
 .zone--projects { --zone-bg: var(--deep-1);  --zone-prev: var(--water-9); }
 .zone--skills   { --zone-bg: var(--deep-2);  --zone-prev: var(--deep-1); }
 .zone--awards   { --zone-bg: var(--deep-3);  --zone-prev: var(--deep-2); }
