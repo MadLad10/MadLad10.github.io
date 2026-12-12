@@ -66,6 +66,7 @@
     <section class="hero" id="top" aria-labelledby="hero-name">
       <canvas class="hero__canvas scene-canvas" aria-hidden="true"></canvas>
       <div class="hero__fx" aria-hidden="true"></div>
+      <div class="detect" aria-hidden="true"><span class="detect__label">auv 0.99</span></div>
 
       <div class="hero__inner">
         <div class="hero__copy">
@@ -77,15 +78,25 @@
           <ul class="hero__facts" id="hero-facts"></ul>
         </div>
 
-        <section class="hero__stage radar" id="research" aria-labelledby="research-title">
-          <h2 class="radar__title" id="research-title" data-text="research.title">Research interests</h2>
-          <div class="sonar sonar--hero">
-            <div class="sonar__screen" aria-hidden="true">
-              <canvas class="sonar__scope" id="sonar-scope" width="81" height="81"></canvas>
+        <div class="hero__stage">
+          <div class="viewport" aria-hidden="true">
+            <div class="hud hud--tl">
+              <span data-text="hud.cgpaLabel">CGPA</span>
+              <span class="hud__cap" id="hud-cap"></span>
+              <span class="hud__val" data-text="hud.cgpa">3.96 / 4.0</span>
             </div>
-            <ol class="contacts" id="research-list"></ol>
+            <div class="hud hud--tr">
+              <span data-text="hud.clockLabel">Dhaka</span>
+              <span class="hud__sky" id="hud-sky"></span>
+              <span class="hud__val" id="hud-clock">--:--</span>
+            </div>
+            <div class="hud hud--br">
+              <span data-text="hud.depthLabel">Depth</span>
+              <span class="hud__val"><span data-hud="depth">0</span> <span data-text="hud.depthUnit">m</span></span>
+            </div>
           </div>
-        </section>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span><span class="status__text" id="hud-status"></span></p>
+        </div>
       </div>
     </section>
 
@@ -126,6 +137,23 @@
           </div>
           <ul class="featured__stats mission__stats" id="featured-stats"></ul>
         </article>
+      </div>
+    </section>
+
+    <!-- Research interests -->
+    <section class="zone zone--research" id="research" aria-labelledby="research-title">
+      <div class="zone__inner">
+        <header class="zone__head">
+          <p class="zone__tag" data-zone-tag="research"></p>
+          <h2 class="zone__title" id="research-title" data-text="research.title">Research interests</h2>
+          <p class="zone__lede" data-text="research.lede"></p>
+        </header>
+        <div class="sonar">
+          <div class="sonar__screen" aria-hidden="true">
+            <canvas class="sonar__scope" id="sonar-scope" width="81" height="81"></canvas>
+          </div>
+          <ol class="contacts" id="research-list"></ol>
+        </div>
       </div>
     </section>
 

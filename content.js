@@ -38,8 +38,9 @@ window.CONTENT = {
   zones: [
     { id: "top", label: "Surface", depth: 0 },
     { id: "about", label: "About", depth: 20 },
-    { id: "publications", label: "Publications", depth: 70 },
-    { id: "experience", label: "Experience", depth: 140 },
+    { id: "research", label: "Research", depth: 70 },
+    { id: "publications", label: "Publications", depth: 120 },
+    { id: "experience", label: "Experience", depth: 170 },
     { id: "education", label: "Education", depth: 220 },
     { id: "projects", label: "Projects", depth: 350 },
     { id: "skills", label: "Inventory", depth: 550 },
@@ -480,8 +481,8 @@ window.CONTENT = {
     ]
   },
 
-  // Research interests: the sonar panel on the right of the headline.
-  // The sweep lights each topic in turn.
+  // Research interests, between About and Publications.
+  // Shown as contacts on a sonar scope: the sweep lights each one in turn.
   research: {
     title: "Research interests",
     lede: "", // one line under the title; "" hides it
@@ -496,7 +497,7 @@ window.CONTENT = {
     ]
   },
 
-  // Publications, between About and Experience.
+  // Publications, between Research interests and Experience.
   // authors: every author in the paper's order; the one matching `me` is shown in bold.
   publications: {
     title: "Publications",

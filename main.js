@@ -1000,13 +1000,12 @@
       rayFadeIn: 0,
       surface: true,
       damp: ".hero__copy",
-      avoid: [".hero__copy", ".hero__stage"],
-      anchor: null,           // no AUV in the hero; the research panel sits there
+      avoid: [".hero__copy", ".viewport"],
+      anchor: ".viewport",
       auv: "bob",
       fish: true,
       sand: false,
-      detect: false,
-      pixels: true,           // this scene sets the page-wide --art-px / --grid
+      detect: true,
       kelpSpots: [0.012, 0.04, 0.07, 0.31, 0.34, 0.5, 0.53, 0.72, 0.9, 0.935, 0.965, 0.99],
       kelpHeight: [0.28, 0.58],
       seed: 5
@@ -1026,7 +1025,6 @@
       fish: false,
       sand: true,
       detect: false,
-      pixels: false,
       kelpSpots: [0.015, 0.045, 0.08, 0.4, 0.44, 0.6, 0.64, 0.88, 0.93, 0.97],
       kelpHeight: [0.18, 0.42],
       seed: 21
@@ -1116,12 +1114,12 @@
       img = ctx.createImageData(W, H);
       buf = new Uint32Array(img.data.buffer);
 
-      if (opt.pixels) {
+      if (opt.detect) {
         root.style.setProperty("--art-px", S + "px");
         root.style.setProperty("--grid", S * 12 + "px");
       }
 
-      anchor = opt.anchor ? toArt($(opt.anchor, section), hr) : null;
+      anchor = toArt($(opt.anchor, section), hr);
       damp = toArt($(opt.damp, section), hr);
       avoid = opt.avoid.map(function (s) { return toArt($(s, section), hr); }).filter(Boolean);
 
@@ -1151,10 +1149,6 @@
         fishBand = beside
           ? { x0: copy.x1 + 6, x1: W + 14, y: anchor.y0 + anchor.h * 0.26 }
           : { x0: -14, x1: W + 14, y: anchor.y0 + anchor.h * 0.24 };
-      } else if (opt.fish) {
-        // no anchor: fish swim in the open water above the right-hand panel
-        var panel = avoid[1];
-        fishBand = { x0: -14, x1: W + 14, y: panel ? Math.max(12, panel.y0 - 10) : H * 0.2 };
       }
 
       bubbles = [];
