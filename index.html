@@ -127,7 +127,7 @@
           </aside>
         </div>
 
-        <!-- Headline mission: compact RoboSub highlight -->
+        <!-- Headline mission: RoboSub highlight (left) + research interests (right) -->
         <article class="mission" aria-labelledby="featured-title">
           <div class="mission__body">
             <p class="zone__kicker" data-text="featured.tag"></p>
@@ -135,25 +135,16 @@
             <p class="mission__text" data-text="featured.text"></p>
             <div class="featured__links" id="featured-links"></div>
           </div>
-          <ul class="featured__stats mission__stats" id="featured-stats"></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Research interests -->
-    <section class="zone zone--research" id="research" aria-labelledby="research-title">
-      <div class="zone__inner">
-        <header class="zone__head">
-          <p class="zone__tag" data-zone-tag="research"></p>
-          <h2 class="zone__title" id="research-title" data-text="research.title">Research interests</h2>
-          <p class="zone__lede" data-text="research.lede"></p>
-        </header>
-        <div class="sonar">
-          <div class="sonar__screen" aria-hidden="true">
-            <canvas class="sonar__scope" id="sonar-scope" width="81" height="81"></canvas>
+          <div class="mission__research" id="research" aria-labelledby="research-title">
+            <h3 class="mission__label" id="research-title" data-text="research.title">Research interests</h3>
+            <div class="sonar sonar--compact">
+              <div class="sonar__screen" aria-hidden="true">
+                <canvas class="sonar__scope" id="sonar-scope" width="81" height="81"></canvas>
+              </div>
+              <ol class="contacts" id="research-list"></ol>
+            </div>
           </div>
-          <ol class="contacts" id="research-list"></ol>
-        </div>
+        </article>
       </div>
     </section>
 

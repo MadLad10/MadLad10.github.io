@@ -38,9 +38,8 @@ window.CONTENT = {
   zones: [
     { id: "top", label: "Surface", depth: 0 },
     { id: "about", label: "About", depth: 20 },
-    { id: "research", label: "Research", depth: 70 },
-    { id: "publications", label: "Publications", depth: 120 },
-    { id: "experience", label: "Experience", depth: 170 },
+    { id: "publications", label: "Publications", depth: 70 },
+    { id: "experience", label: "Experience", depth: 140 },
     { id: "education", label: "Education", depth: 220 },
     { id: "projects", label: "Projects", depth: 350 },
     { id: "skills", label: "Inventory", depth: 550 },
@@ -111,10 +110,6 @@ window.CONTENT = {
     title: "Bangladesh's first AUV. 8th of 58 at RoboSub. Twice.",
     text:
       "RoboSub, organised by RoboNation, is the biggest student competition for autonomous underwater vehicles. With BRACU Duburi we placed 8th of 58 teams in 2025, when I was Technical Coordinator, and again in 2026, when I led the AI and Machine Vision sub-team.",
-    stats: [
-      { value: "8th / 58", label: "RoboSub 2026 · AI & Vision lead" },
-      { value: "8th / 58", label: "RoboSub 2025 · Technical Coordinator" }
-    ],
     links: [
       { label: "See the vision pipeline", href: "https://github.com/MadLad10/AUV-Vision-Pipeline" },
       { label: "RoboSub 2026 design report", href: "https://robonation.org/app/uploads/sites/4/2026/07/RS26_TDR_BRACU.pdf" },
@@ -481,7 +476,7 @@ window.CONTENT = {
     ]
   },
 
-  // Research interests, between About and Publications.
+  // Research interests: right half of the headline-mission card in About.
   // Shown as contacts on a sonar scope: the sweep lights each one in turn.
   research: {
     title: "Research interests",
@@ -497,7 +492,7 @@ window.CONTENT = {
     ]
   },
 
-  // Publications, between Research interests and Experience.
+  // Publications, between About and Experience.
   // authors: every author in the paper's order; the one matching `me` is shown in bold.
   publications: {
     title: "Publications",

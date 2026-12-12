@@ -675,12 +675,11 @@ a { color: inherit; }
     conic-gradient(var(--zone-prev) 0 25%, transparent 0 50%, var(--zone-prev) 0 75%, transparent 0) 0 var(--cell) / var(--cell) var(--cell) repeat-x,
     conic-gradient(var(--zone-prev) 0 25%, transparent 0) 0 calc(var(--cell) * 2) / var(--cell) var(--cell) repeat-x;
 }
-/* page order: about, research, publications, experience, education, projects, skills, awards */
+/* page order: about, publications, experience, education, projects, skills, awards */
 .zone--about    { --zone-bg: var(--water-7); --zone-prev: var(--water-6); }
-.zone--research { --zone-bg: color-mix(in srgb, var(--water-7), var(--water-8)); --zone-prev: var(--water-7); }
-.zone--pubs     { --zone-bg: var(--water-8); --zone-prev: color-mix(in srgb, var(--water-7), var(--water-8)); }
-.zone--log      { --zone-bg: color-mix(in srgb, var(--water-8), var(--water-9)); --zone-prev: var(--water-8); }
-.zone--edu      { --zone-bg: var(--water-9); --zone-prev: color-mix(in srgb, var(--water-8), var(--water-9)); }
+.zone--pubs     { --zone-bg: color-mix(in srgb, var(--water-7), var(--water-8)); --zone-prev: var(--water-7); }
+.zone--log      { --zone-bg: var(--water-8); --zone-prev: color-mix(in srgb, var(--water-7), var(--water-8)); }
+.zone--edu      { --zone-bg: var(--water-9); --zone-prev: var(--water-8); }
 .zone--projects { --zone-bg: var(--deep-1);  --zone-prev: var(--water-9); }
 .zone--skills   { --zone-bg: var(--deep-2);  --zone-prev: var(--deep-1); }
 .zone--awards   { --zone-bg: var(--deep-3);  --zone-prev: var(--deep-2); }
@@ -968,6 +967,37 @@ a { color: inherit; }
 }
 .mission .featured__links { margin-top: 1rem; }
 .mission .featured__stats { align-self: center; }
+
+/* right half of the card: research interests on a small sonar */
+.mission__research {
+  align-self: stretch;
+  padding-left: clamp(20px, 3vw, 44px);
+  border-left: 1px solid var(--line);
+}
+.mission__label {
+  margin: 0 0 1rem;
+  color: var(--amber);
+  font: 400 0.75rem/1 var(--font-hud);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sonar.sonar--compact {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.sonar--compact .sonar__screen { width: 162px; height: 162px; }  /* 81 px canvas at 2x */
+.sonar--compact .sonar__tag { transform: translate(12px, -50%); font-size: 0.5625rem; }
+.sonar--compact .contacts { gap: 0.25rem; }
+.sonar--compact .contact {
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+}
+.sonar--compact .contact__name {
+  font: 400 clamp(1.1rem, 1rem + 0.3vw, 1.3rem)/1.1 var(--font-pixel);
+}
 .featured__links {
   display: flex;
   flex-wrap: wrap;
@@ -1955,6 +1985,8 @@ html:has(.brief[open]) { overflow: hidden; }
   .seabed__inner { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .sonar { grid-template-columns: minmax(0, 1fr); }
+  .sonar.sonar--compact { grid-template-columns: auto minmax(0, 1fr); }
+  .mission__research { padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .awards { grid-template-columns: minmax(0, 1fr); }
   .seabed__dock { height: 40px; }
 }
@@ -1971,6 +2003,8 @@ html:has(.brief[open]) { overflow: hidden; }
   .featured__stats li { padding: 0.85rem; }
   .card__body { padding: 1.1rem 1.1rem 1.25rem; }
   .sonar__screen { width: 243px; height: 243px; }  /* 3x */
+  .sonar.sonar--compact { grid-template-columns: minmax(0, 1fr); }
+  .sonar--compact .sonar__screen { width: 162px; height: 162px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
