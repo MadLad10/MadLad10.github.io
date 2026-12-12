@@ -467,7 +467,7 @@
         var au = el("p", "pub__authors");
         p.authors.forEach(function (name, i) {
           if (i) au.appendChild(document.createTextNode(", "));
-          au.appendChild(name === pb.me ? el("strong", null, name) : document.createTextNode(name));
+          au.appendChild(el(name === pb.me ? "strong" : "span", "pub__author", name));
         });
         body.appendChild(au);
       }

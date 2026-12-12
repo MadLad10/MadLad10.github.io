@@ -1556,6 +1556,7 @@ html:has(.brief[open]) { overflow: hidden; }
   color: var(--text-dim);
 }
 .pub__authors strong { color: var(--text); font-weight: 600; }
+.pub__author { white-space: nowrap; } /* keep each name on one line */
 .pub__meta {
   margin: 0.25rem 0 0;
   color: var(--text-dim);
