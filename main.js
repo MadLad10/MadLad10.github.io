@@ -475,10 +475,23 @@
       meta.appendChild(el("em", "pub__venue", p.venue));
       if (p.status) meta.appendChild(document.createTextNode(" · " + p.status));
       body.appendChild(meta);
+      if (p.tags && p.tags.length) {
+        var tg = el("ul", "pub__tags");
+        tg.setAttribute("aria-label", "Topics");
+        p.tags.forEach(function (t) { tg.appendChild(el("li", null, t)); });
+        body.appendChild(tg);
+      }
       if (p.tldr) body.appendChild(el("p", "pub__tldr", p.tldr));
-      if (p.links && p.links.length) {
+      if (p.abstract || (p.links && p.links.length)) {
         var ls = el("div", "pub__links");
-        p.links.forEach(function (l) { ls.appendChild(link(l)); });
+        (p.links || []).forEach(function (l) { ls.appendChild(link(l)); });
+        if (p.abstract) {
+          // a <details> needs no script and works with the keyboard and screen readers
+          var ab = el("details", "pub__abs");
+          ab.appendChild(el("summary", "pub__btn", "Abstract"));
+          ab.appendChild(el("p", "pub__abs-text", p.abstract));
+          ls.appendChild(ab);
+        }
         body.appendChild(ls);
       }
       li.appendChild(body);

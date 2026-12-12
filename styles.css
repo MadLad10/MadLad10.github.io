@@ -1567,20 +1567,42 @@ html:has(.brief[open]) { overflow: hidden; }
 
 .pubs {
   max-width: 60rem;
-  margin: 0 0 0 calc(-1rem - 3px);   /* text lines up with the heading; the hover bar sits in the gutter */
+  margin: 0 0 0 calc(-1.1rem - 2px);   /* text lines up with the heading; the frame sits in the gutter */
   padding: 0;
   list-style: none;
 }
 .pub {
-  padding: 1.25rem 1rem 1.3rem 1rem;
-  border-left: 3px solid transparent;
-  transition: border-color 0.3s, background-color 0.3s;
+  --arm: 16px;
+  --thk: 2px;
+  position: relative;
+  padding: 1.35rem 1.1rem 1.4rem;
+  transition: background-color 0.3s;
 }
 .pub + .pub { border-top: 1px solid rgba(94, 240, 255, 0.14); }
-.pub:hover {
-  border-left-color: var(--amber);
-  background: rgba(6, 13, 34, 0.35);
+/* detection-box corners, like the rest of the site; they fade in on hover */
+.pub::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cyan) 0 0) 0 0 / var(--arm) var(--thk),
+    linear-gradient(var(--cyan) 0 0) 0 0 / var(--thk) var(--arm),
+    linear-gradient(var(--cyan) 0 0) 100% 0 / var(--arm) var(--thk),
+    linear-gradient(var(--cyan) 0 0) 100% 0 / var(--thk) var(--arm),
+    linear-gradient(var(--cyan) 0 0) 0 100% / var(--arm) var(--thk),
+    linear-gradient(var(--cyan) 0 0) 0 100% / var(--thk) var(--arm),
+    linear-gradient(var(--cyan) 0 0) 100% 100% / var(--arm) var(--thk),
+    linear-gradient(var(--cyan) 0 0) 100% 100% / var(--thk) var(--arm);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.012);
+  transition: opacity 0.25s, transform 0.25s;
 }
+.pub:hover,
+.pub:focus-within { background: rgba(6, 13, 34, 0.38); }
+.pub:hover::after,
+.pub:focus-within::after { opacity: 1; transform: none; }
 .pub__body { min-width: 0; }
 .pub__title {
   margin: 0;
@@ -1588,7 +1610,9 @@ html:has(.brief[open]) { overflow: hidden; }
   font-weight: 600;
   line-height: 1.35;
   text-wrap: pretty; /* no single word left alone on the last line */
+  transition: color 0.25s;
 }
+.pub:hover .pub__title { color: var(--amber-light); }
 .pub__authors {
   margin: 0.45rem 0 0;
   color: var(--text-dim);
@@ -1597,6 +1621,32 @@ html:has(.brief[open]) { overflow: hidden; }
 .pub__author { white-space: nowrap; } /* keep each name on one line */
 .pub__meta { margin: 0.3rem 0 0; }
 .pub__venue { color: var(--amber); }
+
+/* topic chips, same look as the hero title tags */
+.pub__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pub__tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem 0.25rem;
+  background: var(--panel);
+  color: var(--foam-200);
+  font: 400 1rem/1 var(--font-pixel);
+}
+.pub__tags li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+}
+
 .pub__tldr {
   margin: 0.5rem 0 0;
   color: var(--text-dim);
@@ -1605,15 +1655,60 @@ html:has(.brief[open]) { overflow: hidden; }
 .pub__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin-top: 0.6rem;
+  align-items: flex-start;
+  gap: 0.6rem 1.25rem;
+  margin-top: 0.9rem;
 }
+
+/* "Abstract" toggle */
+.pub__abs { flex-basis: 100%; }
+.pub__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem 0.35rem;
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font: 400 1.1rem/1 var(--font-pixel);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.pub__btn::-webkit-details-marker { display: none; }
+.pub__btn::before {
+  content: "+";
+  display: inline-block;
+  width: 0.7em;
+  color: var(--amber);
+  text-align: center;
+}
+.pub__abs[open] .pub__btn::before { content: "\2212"; }
+.pub__btn:hover,
+.pub__abs[open] .pub__btn {
+  border-color: var(--amber);
+  background: rgba(255, 181, 71, 0.1);
+  color: var(--amber-light);
+}
+.pub__abs-text {
+  max-width: 52rem;
+  margin: 0.8rem 0 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 2px solid var(--amber);
+  color: var(--text-dim);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.pub__abs[open] .pub__abs-text { animation: abs-in 0.3s ease-out; }
+@keyframes abs-in { from { opacity: 0; transform: translateY(-4px); } }
+
 @media (max-width: 480px) {
-  .pubs { margin-left: calc(-0.6rem - 3px); }
-  .pub { padding-left: 0.6rem; padding-right: 0.4rem; }
+  .pubs { margin-left: calc(-0.7rem - 2px); }
+  .pub { padding-left: 0.7rem; padding-right: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pub { transition: none; }
+  .pub, .pub::after, .pub__title, .pub__btn { transition: none; }
+  .pub__abs[open] .pub__abs-text { animation: none; }
 }
 
 /* ---------- Skills: inventory ---------- */
