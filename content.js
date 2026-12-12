@@ -489,7 +489,7 @@ window.CONTENT = {
     contactLabel: "Contact", // small tag above each topic: "Contact 01", "Contact 02"...
     items: [
       "Robot perception",
-      "Underwater perception and open-vocabulary detection",
+      "Underwater perception",
       "Feed-forward 3D reconstruction models",
       "Spatial reasoning in vision-language models",
       "Reliable evaluation of vision foundation models",
