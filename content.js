@@ -499,40 +499,30 @@ window.CONTENT = {
 
   // Publications, between Research interests and Experience.
   // authors: every author in the paper's order; the one matching `me` is shown in bold.
-  //   Leave the list empty to hide the author line.
-  // links: shown as buttons in the order given (e.g. Paper, arXiv, Code, OpenReview).
-  //   Add the PDF link once the camera-ready version is out.
   publications: {
     title: "Publications",
     lede: "", // one line under the title; "" hides it
     me: "Yaad Kamrul Bari",
+    // Optional per paper: links: [{ label: "PDF", href: "..." }, { label: "arXiv", href: "..." }]
+    // Add them once a preprint or the official AAAI version is public.
     items: [
       {
-        badge: "AAAI-27 W",
         title: "Found but Misnamed: What Standard Evaluation Misses About Zero-Shot Detector Failures",
         authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
-        venue: "Deployable AI (DAI) Workshop at AAAI-27, Montréal",
-        status: "Accepted",
-        tldr: "Zero-shot detectors box most of the underwater animals that picking robots target but give them the wrong name, and the class list decides which wrong name. Benchmark averages hide this.",
-        links: [{ label: "OpenReview", href: "https://openreview.net/forum?id=zu3XOeNn3t" }]
+        venue: "Deployable AI (DAI) Workshop, AAAI 2027",
+        status: "Accepted, to appear"
       },
       {
-        badge: "AAAI-27 W",
         title: "Small Errors at Strict Thresholds: On the Reliability of Camera-Pose Evaluation for Feed-Forward 3D Models",
         authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
-        venue: "Deployable AI (DAI) Workshop at AAAI-27, Montréal",
-        status: "Accepted",
-        tldr: "Two small errors in a widely used pose metric shift AUC@3 by up to 11 points and reorder models on two of five datasets. Fixes and a checklist included.",
-        links: [{ label: "OpenReview", href: "https://openreview.net/forum?id=XWHwdMu233" }]
+        venue: "Deployable AI (DAI) Workshop, AAAI 2027",
+        status: "Accepted, to appear"
       },
       {
-        badge: "AAAI-27 W",
         title: "Compressed, Not Mis-Scaled: The Structure of Metric Errors in Frozen Vision-Language Models",
         authors: ["T. M. Wasif Ishmam", "Yaad Kamrul Bari", "Md. Golam Rabiul Alam"],
-        venue: "GSR-VLM Workshop at AAAI-27, Montréal",
-        status: "Accepted",
-        tldr: "VLMs misjudge distances and room sizes not because they lack the scene's scale but because their answers are compressed toward typical values, so scale cues in the prompt do not help.",
-        links: []
+        venue: "GSR-VLM Workshop, AAAI 2027",
+        status: "Accepted, to appear"
       }
     ]
   },

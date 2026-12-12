@@ -471,8 +471,9 @@
         });
         body.appendChild(au);
       }
-      var meta = el("p", "pub__venue", p.venue);
-      if (p.status) meta.appendChild(el("span", "pub__status", p.status));
+      var meta = el("p", "pub__meta");
+      meta.appendChild(el("em", "pub__venue", p.venue));
+      if (p.status) meta.appendChild(document.createTextNode(" · " + p.status));
       body.appendChild(meta);
       if (p.tldr) body.appendChild(el("p", "pub__tldr", p.tldr));
       if (p.links && p.links.length) {

@@ -1533,66 +1533,36 @@ html:has(.brief[open]) { overflow: hidden; }
   font: 400 1.75rem/1 var(--font-num);
 }
 
-/* ---------- Publications ---------- */
+/* ---------- Publications: plain academic list ---------- */
 
 .pubs {
-  display: grid;
-  gap: 16px;
   max-width: 58rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.pub {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: 1.25rem;
-  padding: 1.1rem 1.25rem 1.2rem;
-  background: rgba(6, 13, 34, 0.45);
-  border: 1px solid rgba(94, 240, 255, 0.16);
-  box-shadow:
-    inset 2px 2px 0 rgba(255, 255, 255, 0.05),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.3);
-}
-.pub__badge {
-  align-self: start;
-  padding: 0.4rem 0.5rem 0.3rem;
-  border: 1px solid var(--line);
-  color: var(--cyan);
-  font: 400 1.15rem/1 var(--font-pixel);
-  text-align: center;
-}
+.pub { padding: 1.1rem 0; }
+.pub + .pub { border-top: 1px solid rgba(94, 240, 255, 0.16); }
+.pub:first-child { padding-top: 0; }
 .pub__body { min-width: 0; }
 .pub__title {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 .pub__authors {
-  margin: 0.4rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--text-dim);
 }
 .pub__authors strong { color: var(--text); font-weight: 600; }
-.pub__venue {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.75rem;
-  margin: 0.4rem 0 0;
-  color: var(--foam-200);
-  font-style: italic;
+.pub__meta {
+  margin: 0.25rem 0 0;
+  color: var(--text-dim);
 }
-.pub__status {
-  padding: 0.25rem 0.45rem 0.15rem;
-  background: var(--amber);
-  color: var(--navy-950);
-  font: 400 0.6875rem/1 var(--font-hud);
-  font-style: normal;
-  text-transform: uppercase;
-}
+.pub__venue { color: var(--foam-200); }
 .pub__tldr {
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--text-dim);
   line-height: 1.55;
 }
@@ -1600,11 +1570,7 @@ html:has(.brief[open]) { overflow: hidden; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-  margin-top: 0.75rem;
-}
-@media (max-width: 480px) {
-  .pub { grid-template-columns: 1fr; gap: 0.75rem; }
-  .pub__badge { justify-self: start; }
+  margin-top: 0.6rem;
 }
 
 /* ---------- Skills: inventory ---------- */
