@@ -23,6 +23,7 @@ window.CONTENT = {
 
   nav: {
     links: [
+      { label: "Publications", href: "#publications" },
       { label: "Experience", href: "#experience" },
       { label: "Projects", href: "#projects" },
       { label: "Skills", href: "#skills" },
@@ -37,9 +38,10 @@ window.CONTENT = {
   zones: [
     { id: "top", label: "Surface", depth: 0 },
     { id: "about", label: "About", depth: 20 },
-    { id: "research", label: "Research", depth: 70 },
-    { id: "experience", label: "Experience", depth: 120 },
-    { id: "education", label: "Education", depth: 220 },
+    { id: "education", label: "Education", depth: 70 },
+    { id: "research", label: "Research", depth: 120 },
+    { id: "publications", label: "Publications", depth: 170 },
+    { id: "experience", label: "Experience", depth: 220 },
     { id: "projects", label: "Projects", depth: 350 },
     { id: "skills", label: "Inventory", depth: 550 },
     { id: "awards", label: "Awards", depth: 800 },
@@ -479,7 +481,7 @@ window.CONTENT = {
     ]
   },
 
-  // Research interests, between About and Experience.
+  // Research interests, between Education and Experience.
   // Shown as contacts on a sonar scope: the sweep lights each one in turn.
   research: {
     title: "Research interests",
@@ -489,6 +491,46 @@ window.CONTENT = {
       "Underwater domain generalization and perception",
       "Feedforward 3D CNNs",
       "Medical imaging and multimodal data"
+    ]
+  },
+
+  // Publications, between Research interests and Experience.
+  // authors: every author in the paper's order; the one matching `me` is shown in bold.
+  //   Leave the list empty to hide the author line.
+  // links: shown as buttons in the order given (e.g. Paper, arXiv, Code, OpenReview).
+  //   Add the PDF link once the camera-ready version is out.
+  publications: {
+    title: "Publications",
+    lede: "", // one line under the title; "" hides it
+    me: "Yaad Kamrul Bari",
+    items: [
+      {
+        badge: "AAAI-27 W",
+        title: "Found but Misnamed: What Standard Evaluation Misses About Zero-Shot Detector Failures",
+        authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
+        venue: "Deployable AI (DAI) Workshop at AAAI-27, Montréal",
+        status: "Accepted",
+        tldr: "Zero-shot detectors box most of the underwater animals that picking robots target but give them the wrong name, and the class list decides which wrong name. Benchmark averages hide this.",
+        links: [{ label: "OpenReview", href: "https://openreview.net/forum?id=zu3XOeNn3t" }]
+      },
+      {
+        badge: "AAAI-27 W",
+        title: "Small Errors at Strict Thresholds: On the Reliability of Camera-Pose Evaluation for Feed-Forward 3D Models",
+        authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
+        venue: "Deployable AI (DAI) Workshop at AAAI-27, Montréal",
+        status: "Accepted",
+        tldr: "Two small errors in a widely used pose metric shift AUC@3 by up to 11 points and reorder models on two of five datasets. Fixes and a checklist included.",
+        links: [{ label: "OpenReview", href: "https://openreview.net/forum?id=XWHwdMu233" }]
+      },
+      {
+        badge: "AAAI-27 W",
+        title: "Compressed, Not Mis-Scaled: The Structure of Metric Errors in Frozen Vision-Language Models",
+        authors: ["T. M. Wasif Ishmam", "Yaad Kamrul Bari", "Md. Golam Rabiul Alam"],
+        venue: "GSR-VLM Workshop at AAAI-27, Montréal",
+        status: "Accepted",
+        tldr: "VLMs misjudge distances and room sizes not because they lack the scene's scale but because their answers are compressed toward typical values, so scale cues in the prompt do not help.",
+        links: []
+      }
     ]
   },
 

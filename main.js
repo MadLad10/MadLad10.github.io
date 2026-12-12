@@ -456,6 +456,36 @@
     var rsSection = $("#research");
     if (rsSection) rsSection.hidden = !(rs.items && rs.items.length);
 
+    // Publications
+    var pb = C.publications || {};
+    fill($("#pubs-list"), (pb.items || []).map(function (p) {
+      var li = el("li", "pub");
+      if (p.badge) li.appendChild(el("span", "pub__badge", p.badge));
+      var body = el("div", "pub__body");
+      body.appendChild(el("h3", "pub__title", p.title));
+      if (p.authors && p.authors.length) {
+        var au = el("p", "pub__authors");
+        p.authors.forEach(function (name, i) {
+          if (i) au.appendChild(document.createTextNode(", "));
+          au.appendChild(name === pb.me ? el("strong", null, name) : document.createTextNode(name));
+        });
+        body.appendChild(au);
+      }
+      var meta = el("p", "pub__venue", p.venue);
+      if (p.status) meta.appendChild(el("span", "pub__status", p.status));
+      body.appendChild(meta);
+      if (p.tldr) body.appendChild(el("p", "pub__tldr", p.tldr));
+      if (p.links && p.links.length) {
+        var ls = el("div", "pub__links");
+        p.links.forEach(function (l) { ls.appendChild(link(l)); });
+        body.appendChild(ls);
+      }
+      li.appendChild(body);
+      return li;
+    }));
+    var pbSection = $("#publications");
+    if (pbSection) pbSection.hidden = !(pb.items && pb.items.length);
+
     // Experience + education
     var ex = C.experience || {};
     fill($("#log-missions"), (ex.items || []).map(function (e) { return logEntry(e, ex.showPoints !== false); }));
