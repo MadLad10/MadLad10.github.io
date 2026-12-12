@@ -1563,19 +1563,16 @@ html:has(.brief[open]) { overflow: hidden; }
   font: 400 1.75rem/1 var(--font-num);
 }
 
-/* ---------- Publications: numbered academic list ---------- */
+/* ---------- Publications: academic list ---------- */
 
 .pubs {
   max-width: 60rem;
-  margin: 0;
+  margin: 0 0 0 calc(-1rem - 3px);   /* text lines up with the heading; the hover bar sits in the gutter */
   padding: 0;
   list-style: none;
 }
 .pub {
-  display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: 0 1rem;
-  padding: 1.25rem 1rem 1.3rem 0.75rem;
+  padding: 1.25rem 1rem 1.3rem 1rem;
   border-left: 3px solid transparent;
   transition: border-color 0.3s, background-color 0.3s;
 }
@@ -1584,12 +1581,6 @@ html:has(.brief[open]) { overflow: hidden; }
   border-left-color: var(--amber);
   background: rgba(6, 13, 34, 0.35);
 }
-.pub__num {
-  color: var(--cyan);
-  font: 400 1.6rem/1.05 var(--font-pixel);
-  transition: color 0.3s;
-}
-.pub:hover .pub__num { color: var(--amber); }
 .pub__body { min-width: 0; }
 .pub__title {
   margin: 0;
@@ -1618,11 +1609,11 @@ html:has(.brief[open]) { overflow: hidden; }
   margin-top: 0.6rem;
 }
 @media (max-width: 480px) {
-  .pub { grid-template-columns: 2.25rem 1fr; gap: 0 0.6rem; padding-left: 0.4rem; padding-right: 0.4rem; }
-  .pub__num { font-size: 1.35rem; }
+  .pubs { margin-left: calc(-0.6rem - 3px); }
+  .pub { padding-left: 0.6rem; padding-right: 0.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pub, .pub__num { transition: none; }
+  .pub { transition: none; }
 }
 
 /* ---------- Skills: inventory ---------- */

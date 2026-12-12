@@ -458,11 +458,8 @@
 
     // Publications
     var pb = C.publications || {};
-    fill($("#pubs-list"), (pb.items || []).map(function (p, i) {
+    fill($("#pubs-list"), (pb.items || []).map(function (p) {
       var li = el("li", "pub");
-      var num = el("span", "pub__num", "[" + (i + 1) + "]");
-      num.setAttribute("aria-hidden", "true");
-      li.appendChild(num);
       if (p.badge) li.appendChild(el("span", "pub__badge", p.badge));
       var body = el("div", "pub__body");
       body.appendChild(el("h3", "pub__title", p.title));
