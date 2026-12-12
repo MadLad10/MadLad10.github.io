@@ -484,15 +484,32 @@
       if (p.tldr) body.appendChild(el("p", "pub__tldr", p.tldr));
       if (p.abstract || (p.links && p.links.length)) {
         var ls = el("div", "pub__links");
-        (p.links || []).forEach(function (l) { ls.appendChild(link(l)); });
+        var absText = null;
         if (p.abstract) {
-          // a <details> needs no script and works with the keyboard and screen readers
-          var ab = el("details", "pub__abs");
-          ab.appendChild(el("summary", "pub__btn", "Abstract"));
-          ab.appendChild(el("p", "pub__abs-text", p.abstract));
-          ls.appendChild(ab);
+          var btn = el("button", "pub__btn", "Abstract");
+          btn.type = "button";
+          btn.setAttribute("aria-expanded", "false");
+          absText = el("p", "pub__abs-text", p.abstract);
+          absText.id = "abs-" + Math.random().toString(36).slice(2, 8);
+          absText.hidden = true;
+          btn.setAttribute("aria-controls", absText.id);
+          btn.addEventListener("click", function () {
+            var open = btn.getAttribute("aria-expanded") !== "true";
+            btn.setAttribute("aria-expanded", String(open));
+            absText.hidden = !open;
+          });
+          ls.appendChild(btn);
         }
+        (p.links || []).forEach(function (l) {
+          if (l.href) { ls.appendChild(link(l)); return; }
+          // not public yet: a marker, not a link
+          var soon = el("span", "pub__soon");
+          soon.appendChild(el("span", "pub__soon-label", l.label));
+          if (l.soon) soon.appendChild(el("span", "pub__soon-note", l.soon));
+          ls.appendChild(soon);
+        });
         body.appendChild(ls);
+        if (absText) body.appendChild(absText);
       }
       li.appendChild(body);
       return li;

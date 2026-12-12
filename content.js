@@ -498,15 +498,16 @@ window.CONTENT = {
     title: "Publications",
     lede: "", // one line under the title; "" hides it
     me: "Yaad Kamrul Bari",
-    // Per paper: tags (topic chips), abstract (shown by the "Abstract" button).
-    // Optional per paper: links: [{ label: "PDF", href: "..." }, { label: "arXiv", href: "..." }]
-    // Add them once a preprint or the official AAAI version is public.
+    // Per paper: tags (3 topic chips), abstract (shown by the "Abstract" button), links.
+    // A link without href shows as a greyed-out "PDF · Coming soon" marker.
+    // When the paper is public, change it to e.g. { label: "PDF", href: "https://..." }.
     items: [
       {
         title: "Found but Misnamed: What Standard Evaluation Misses About Zero-Shot Detector Failures",
         authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
         venue: "AAAI Workshop on Deployable AI (DAI), 2027",
-        tags: ["Zero-shot detection", "Underwater perception", "VLMs"],
+        tags: ["Open-vocabulary detection", "Underwater perception", "Failure analysis"],
+        links: [{ label: "PDF", soon: "Coming soon" }],
         abstract:
           "Open-vocabulary detectors and vision-language models (VLMs) promise object detection without task-specific labeled training data, but deploying them requires knowing how they fail. We evaluate Grounding DINO, OWLv2 and three Qwen VLMs zero-shot on two underwater benchmarks: DUO, whose four classes are the targets of underwater robot-picking contests, and RUOD, which adds six other classes. Six fine-tuned detectors serve as references. On RUOD the open-vocabulary detectors reach 0.411–0.495 AP on the six other classes but only 0.044–0.064 on the four picking classes, which appear in contest-style seafloor footage: RUOD’s average dilutes a failure that DUO’s average shows but does not explain. In TIDE on DUO and RUOD images containing picking classes, classification errors dominate for both detectors; on RUOD they box 73–76% of the picking-class animals but name only 18–22%. The wrong names concentrate on one or two classes, and the class list decides which: on the same DUO images, adding RUOD’s six other class names to DUO’s four leaves the found share almost unchanged but cuts the share whose best-overlapping box names them correctly from 50% to 3% (Grounding DINO) and from 46% to 18% (OWLv2), with most wrong names becoming “fish”. Standardizing per-class scores improves Grounding DINO’s crop naming on RUOD but not DUO. The VLMs name more animals correctly when given their box but return few boxes, and missing confidence scores, loose boxes and prompt failures lower their AP. Before deploying zero-shot detectors, we recommend per-class, error-type, per-object and class-list tests."
       },
@@ -514,7 +515,8 @@ window.CONTENT = {
         title: "Small Errors at Strict Thresholds: On the Reliability of Camera-Pose Evaluation for Feed-Forward 3D Models",
         authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
         venue: "AAAI Workshop on Deployable AI (DAI), 2027",
-        tags: ["3D vision", "Camera pose", "Benchmark reliability"],
+        tags: ["Feed-forward 3D models", "Camera pose evaluation", "Benchmark reliability"],
+        links: [{ label: "PDF", soon: "Coming soon" }],
         abstract:
           "Models that predict cameras and depth from many images in one pass, such as VGGT, π³ and Depth Anything 3 (DA3), are compared on pose AUC@3, which credits a pair of views only if its rotation and translation errors are below thresholds of at most 3°. At such a strict threshold, small errors in the evaluation code can change results as much as real differences between models. We audit the pose metric of the DA3 benchmark by scoring the same predictions under the official metric and three variants that isolate or combine two fixes. We find two errors in the same function. First, the ground-truth rotations of 7-Scenes are slightly scaled, and the metric, which assumes exact rotation matrices, then under-reports rotation errors, often to zero. This makes 7-Scenes AUC@3 16% to 21% too high on the benchmark; for DA3’s largest model it falls from 27.5 to 23.7 once corrected. Second, the metric forms the relative pose of a pair with an inverse on the wrong side, an error already fixed in VGGT’s evaluation code but still present in the DA3 benchmark. Fixing it changes AUC@3 by up to 11.2 points, in a direction that depends on the model and the dataset, and makes the score much less dependent on the order in which frames are listed. With both errors fixed, the order of four models changes on two of the benchmark’s five datasets. None of these changes is statistically resolved under the corrected metric, and one difference that the official metric finds significant is no longer significant. Re-drawing the evaluated frames changes dataset means by similar amounts, and bfloat16 inference adds noise to single runs. We give fixes and a short checklist."
       },
@@ -522,7 +524,8 @@ window.CONTENT = {
         title: "Compressed, Not Mis-Scaled: The Structure of Metric Errors in Frozen Vision-Language Models",
         authors: ["T. M. Wasif Ishmam", "Yaad Kamrul Bari", "Md. Golam Rabiul Alam"],
         venue: "AAAI Workshop on Geometric and Spatial Reasoning in Vision-Language Models (GSR\u2011VLM), 2027", // \u2011 = hyphen that never breaks the line
-        tags: ["VLMs", "Spatial reasoning", "Metric estimation"],
+        tags: ["Vision-language models", "Spatial reasoning", "Metric estimation"],
+        links: [{ label: "PDF", soon: "Coming soon" }],
         abstract:
           "When a vision-language model (VLM) misjudges metric quantities, the usual diagnosis is that it does not know how big the scene is. A scale remedy works only if the errors share a per-scene scale factor, the model uses a scale cue, and the cue carries information about its errors. We test all three on VSI-Bench with frozen Qwen3-VL models, and none holds in general. Less than a tenth of the error variance is shared within a scene, and correcting each scene by its own mean error lowers accuracy. Instead, answers are compressed toward typical values: quadrupling the true distance or room area only about doubles the answer. Scale cues in the prompt, including the exact size of another object, do not improve accuracy and move answers by a few percent when doubled, although a stated answer raises accuracy by up to 50 points. Rescaling answers by the model’s error on the exact object lowers accuracy, and a calibrated combination with the answer adds nothing. Only for room size does a cue help: recalibrating the answer and adding a reconstructed scene extent outside the model raises accuracy by 11 points. Our results suggest that metric answers will improve through a better readout and per-question measurement, not through supplying scale."
       }

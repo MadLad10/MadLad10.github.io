@@ -1661,21 +1661,18 @@ html:has(.brief[open]) { overflow: hidden; }
 }
 
 /* "Abstract" toggle */
-.pub__abs { flex-basis: 100%; }
 .pub__btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.7rem 0.35rem;
+  background: none;
   border: 1px solid var(--line);
   color: var(--cyan);
   font: 400 1.1rem/1 var(--font-pixel);
-  list-style: none;
   cursor: pointer;
-  user-select: none;
   transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
-.pub__btn::-webkit-details-marker { display: none; }
 .pub__btn::before {
   content: "+";
   display: inline-block;
@@ -1683,13 +1680,34 @@ html:has(.brief[open]) { overflow: hidden; }
   color: var(--amber);
   text-align: center;
 }
-.pub__abs[open] .pub__btn::before { content: "\2212"; }
+.pub__btn[aria-expanded="true"]::before { content: "\2212"; }
 .pub__btn:hover,
-.pub__abs[open] .pub__btn {
+.pub__btn[aria-expanded="true"] {
   border-color: var(--amber);
   background: rgba(255, 181, 71, 0.1);
   color: var(--amber-light);
 }
+
+/* "PDF · Coming soon": shown until the paper is public */
+.pub__soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem 0.35rem;
+  border: 1px dashed rgba(94, 240, 255, 0.28);
+  color: var(--text-dim);
+  font: 400 1.1rem/1 var(--font-pixel);
+  cursor: default;
+}
+.pub__soon-note {
+  color: var(--text-dim);
+  font: 400 0.625rem/1 var(--font-hud);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.pub__soon-note::before { content: "· "; }
+
 .pub__abs-text {
   max-width: 52rem;
   margin: 0.8rem 0 0;
@@ -1699,7 +1717,7 @@ html:has(.brief[open]) { overflow: hidden; }
   font-size: 0.9375rem;
   line-height: 1.65;
 }
-.pub__abs[open] .pub__abs-text { animation: abs-in 0.3s ease-out; }
+.pub__abs-text:not([hidden]) { animation: abs-in 0.3s ease-out; }
 @keyframes abs-in { from { opacity: 0; transform: translateY(-4px); } }
 
 @media (max-width: 480px) {
@@ -1708,7 +1726,7 @@ html:has(.brief[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pub, .pub::after, .pub__title, .pub__btn { transition: none; }
-  .pub__abs[open] .pub__abs-text { animation: none; }
+  .pub__abs-text:not([hidden]) { animation: none; }
 }
 
 /* ---------- Skills: inventory ---------- */
