@@ -447,7 +447,7 @@
     var rs = C.research || {};
     fill($("#research-list"), (rs.items || []).map(function (t, i) {
       var li = el("li", "contact");
-      var tag = el("span", "contact__tag", (rs.contactLabel || "Contact") + " " + ("0" + (i + 1)).slice(-2));
+      var tag = el("span", "contact__tag", [rs.contactLabel, ("0" + (i + 1)).slice(-2)].filter(Boolean).join(" "));
       tag.setAttribute("aria-hidden", "true");
       li.appendChild(tag);
       li.appendChild(el("span", "contact__name", t));

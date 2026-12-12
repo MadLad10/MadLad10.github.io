@@ -486,7 +486,7 @@ window.CONTENT = {
   research: {
     title: "Research interests",
     lede: "", // one line under the title; "" hides it
-    contactLabel: "Contact", // small tag above each topic: "Contact 01", "Contact 02"...
+    contactLabel: "", // word before each topic's number, e.g. "Topic" gives "Topic 01"; "" shows just "01"
     items: [
       "Robot perception",
       "Underwater perception",
