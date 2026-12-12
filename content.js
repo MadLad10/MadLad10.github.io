@@ -488,8 +488,11 @@ window.CONTENT = {
     lede: "", // one line under the title; "" hides it
     contactLabel: "Contact", // small tag above each topic: "Contact 01", "Contact 02"...
     items: [
-      "Underwater domain generalization and perception",
-      "Feedforward 3D CNNs",
+      "Robot perception",
+      "Underwater perception and open-vocabulary detection",
+      "Feed-forward 3D reconstruction models",
+      "Spatial reasoning in vision-language models",
+      "Reliable evaluation of vision foundation models",
       "Medical imaging and multimodal data"
     ]
   },
