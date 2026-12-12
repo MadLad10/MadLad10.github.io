@@ -504,17 +504,17 @@ window.CONTENT = {
       {
         title: "Found but Misnamed: What Standard Evaluation Misses About Zero-Shot Detector Failures",
         authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
-        venue: "Deployable AI (DAI) Workshop, AAAI 2027"
+        venue: "AAAI Workshop on Deployable AI (DAI), 2027"
       },
       {
         title: "Small Errors at Strict Thresholds: On the Reliability of Camera-Pose Evaluation for Feed-Forward 3D Models",
         authors: ["Yaad Kamrul Bari", "T. M. Wasif Ishmam", "Md. Golam Rabiul Alam"],
-        venue: "Deployable AI (DAI) Workshop, AAAI 2027"
+        venue: "AAAI Workshop on Deployable AI (DAI), 2027"
       },
       {
         title: "Compressed, Not Mis-Scaled: The Structure of Metric Errors in Frozen Vision-Language Models",
         authors: ["T. M. Wasif Ishmam", "Yaad Kamrul Bari", "Md. Golam Rabiul Alam"],
-        venue: "GSR-VLM Workshop, AAAI 2027"
+        venue: "AAAI Workshop on Geometric and Spatial Reasoning in Vision-Language Models (GSR\u2011VLM), 2027" // \u2011 = hyphen that never breaks the line
       }
     ]
   },
