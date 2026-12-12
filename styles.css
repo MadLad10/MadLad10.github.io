@@ -1533,35 +1533,49 @@ html:has(.brief[open]) { overflow: hidden; }
   font: 400 1.75rem/1 var(--font-num);
 }
 
-/* ---------- Publications: plain academic list ---------- */
+/* ---------- Publications: numbered academic list ---------- */
 
 .pubs {
-  max-width: 58rem;
+  max-width: 60rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.pub { padding: 1.1rem 0; }
-.pub + .pub { border-top: 1px solid rgba(94, 240, 255, 0.16); }
-.pub:first-child { padding-top: 0; }
+.pub {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0 1rem;
+  padding: 1.25rem 1rem 1.3rem 0.75rem;
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.pub + .pub { border-top: 1px solid rgba(94, 240, 255, 0.14); }
+.pub:hover {
+  border-left-color: var(--amber);
+  background: rgba(6, 13, 34, 0.35);
+}
+.pub__num {
+  color: var(--cyan);
+  font: 400 1.6rem/1.05 var(--font-pixel);
+  transition: color 0.3s;
+}
+.pub:hover .pub__num { color: var(--amber); }
 .pub__body { min-width: 0; }
 .pub__title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
+  text-wrap: pretty; /* no single word left alone on the last line */
 }
 .pub__authors {
-  margin: 0.35rem 0 0;
+  margin: 0.45rem 0 0;
   color: var(--text-dim);
 }
 .pub__authors strong { color: var(--text); font-weight: 600; }
 .pub__author { white-space: nowrap; } /* keep each name on one line */
-.pub__meta {
-  margin: 0.25rem 0 0;
-  color: var(--text-dim);
-}
-.pub__venue { color: var(--foam-200); }
+.pub__meta { margin: 0.3rem 0 0; }
+.pub__venue { color: var(--amber); }
 .pub__tldr {
   margin: 0.5rem 0 0;
   color: var(--text-dim);
@@ -1572,6 +1586,13 @@ html:has(.brief[open]) { overflow: hidden; }
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
   margin-top: 0.6rem;
+}
+@media (max-width: 480px) {
+  .pub { grid-template-columns: 2.25rem 1fr; gap: 0 0.6rem; padding-left: 0.4rem; padding-right: 0.4rem; }
+  .pub__num { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub, .pub__num { transition: none; }
 }
 
 /* ---------- Skills: inventory ---------- */
