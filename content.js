@@ -40,8 +40,8 @@ window.CONTENT = {
     { id: "about", label: "About", depth: 20 },
     { id: "research", label: "Research", depth: 70 },
     { id: "publications", label: "Publications", depth: 120 },
-    { id: "education", label: "Education", depth: 170 },
-    { id: "experience", label: "Experience", depth: 220 },
+    { id: "experience", label: "Experience", depth: 170 },
+    { id: "education", label: "Education", depth: 220 },
     { id: "projects", label: "Projects", depth: 350 },
     { id: "skills", label: "Inventory", depth: 550 },
     { id: "awards", label: "Awards", depth: 800 },
@@ -494,7 +494,7 @@ window.CONTENT = {
     ]
   },
 
-  // Publications, between Research interests and Education.
+  // Publications, between Research interests and Experience.
   // authors: every author in the paper's order; the one matching `me` is shown in bold.
   //   Leave the list empty to hide the author line.
   // links: shown as buttons in the order given (e.g. Paper, arXiv, Code, OpenReview).
